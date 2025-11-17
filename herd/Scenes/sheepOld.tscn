@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://ctb3yd544oo42"]
+
+[ext_resource type="Script" path="res://scripts/sheepOld.gd" id="1_lr48s"]
+[ext_resource type="Texture2D" uid="uid://c5id8d6p2d0kl" path="res://sprites/buffalo.png" id="2_w5q2k"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jgkbv"]
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+collision_layer = 3
+collision_mask = 7
+script = ExtResource("1_lr48s")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_w5q2k")
+region_enabled = true
+region_rect = Rect2(0, 0, 35, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(2, 2)
+shape = SubResource("CircleShape2D_jgkbv")

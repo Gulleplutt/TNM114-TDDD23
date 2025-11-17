@@ -1,0 +1,55 @@
+[gd_scene load_steps=14 format=3 uid="uid://wg1l7hisafik"]
+
+[ext_resource type="Script" path="res://sheep.gd" id="1_esbct"]
+[ext_resource type="Texture2D" uid="uid://c5id8d6p2d0kl" path="res://sprites/buffalo.png" id="2_c7tkk"]
+[ext_resource type="Script" path="res://ai/tasks/idle.gd" id="2_er1r0"]
+[ext_resource type="Script" path="res://ai/tasks/FleeCond.gd" id="3_lsvrn"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_85v5e"]
+radius = 5.0
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_op4y4"]
+
+[sub_resource type="BTCondition" id="BTCondition_pjdgl"]
+script = ExtResource("3_lsvrn")
+
+[sub_resource type="BTSequence" id="BTSequence_mqcr6"]
+custom_name = "Flee"
+children = [SubResource("BTCondition_pjdgl")]
+
+[sub_resource type="BTAction" id="BTAction_k3c34"]
+script = ExtResource("2_er1r0")
+step_distance_range = Vector2(40, 120)
+idle_time_range = Vector2(1, 3)
+
+[sub_resource type="BTSequence" id="BTSequence_cf7ce"]
+custom_name = "Wander"
+children = [SubResource("BTAction_k3c34")]
+
+[sub_resource type="BTSelector" id="BTSelector_wdcq3"]
+children = [SubResource("BTSequence_mqcr6"), SubResource("BTSequence_cf7ce")]
+
+[sub_resource type="BehaviorTree" id="BehaviorTree_geyjk"]
+blackboard_plan = SubResource("BlackboardPlan_op4y4")
+root_task = SubResource("BTSelector_wdcq3")
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_cbvio"]
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+collision_layer = 3
+collision_mask = 7
+script = ExtResource("1_esbct")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.28125, 0.226563)
+texture = ExtResource("2_c7tkk")
+region_enabled = true
+region_rect = Rect2(0, 0, 31, 21)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, 0)
+shape = SubResource("CircleShape2D_85v5e")
+
+[node name="BTPlayer" type="BTPlayer" parent="."]
+behavior_tree = SubResource("BehaviorTree_geyjk")
+blackboard_plan = SubResource("BlackboardPlan_cbvio")

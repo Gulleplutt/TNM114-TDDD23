@@ -1,0 +1,27 @@
+[gd_scene load_steps=2 format=3 uid="uid://dqhpyq68ais38"]
+
+[ext_resource type="Script" path="res://upgradepanel.gd" id="1_m3som"]
+
+[node name="Panel" type="Panel"]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_m3som")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 750.0
+offset_top = 417.0
+offset_right = 1090.0
+offset_bottom = 618.0
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "Round Complete! Upgrade your dog"
+
+[node name="SpeedButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Increase Speed"
+
+[node name="BarkButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Increase Bark Radius"

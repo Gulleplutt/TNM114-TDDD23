@@ -1,0 +1,317 @@
+[gd_scene load_steps=20 format=3 uid="uid://teahf5nk8sfk"]
+
+[ext_resource type="Script" path="res://scripts/panel.gd" id="1_1sny7"]
+[ext_resource type="Texture2D" uid="uid://lrkvn78q5f33" path="res://png/UIbg.png" id="2_5s2cy"]
+[ext_resource type="Texture2D" uid="uid://ch2youbf5gep1" path="res://sprites/space_0001.png" id="3_58y7u"]
+[ext_resource type="Theme" uid="uid://chohiymlqkdxc" path="res://font.tres" id="3_dw5uq"]
+[ext_resource type="Texture2D" uid="uid://bormv564x6je" path="res://sprites/dog_0001.png" id="3_ogvop"]
+[ext_resource type="Texture2D" uid="uid://ccvvfl1n6psc3" path="res://sprites/dog_0002.png" id="4_1u3b3"]
+[ext_resource type="Texture2D" uid="uid://c0rt4h7eu4tkf" path="res://sprites/space_0002.png" id="4_2e6sd"]
+[ext_resource type="Texture2D" uid="uid://bgnv14sldakam" path="res://sprites/dog_0003.png" id="5_a3sm6"]
+[ext_resource type="Texture2D" uid="uid://bmog7d0lcfxrd" path="res://sprites/C_0001.png" id="5_o6nir"]
+[ext_resource type="Texture2D" uid="uid://cxquaodjhm2gf" path="res://sprites/C_0002.png" id="6_hog6q"]
+[ext_resource type="Texture2D" uid="uid://bvu8j3qsptn22" path="res://sprites/dog_0004.png" id="6_n3cmc"]
+[ext_resource type="Texture2D" uid="uid://damx1y6a7yjmx" path="res://sprites/dog_0005.png" id="7_yy1yt"]
+[ext_resource type="Texture2D" uid="uid://bvc1uwkw5uco0" path="res://sprites/dog_0006.png" id="8_c4yoe"]
+[ext_resource type="FontFile" uid="uid://y7e51uq5maox" path="res://addons/Silkscreen/font.ttf" id="9_m1cwh"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_buq0a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_o6nir")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_hog6q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_o6nir")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_06krm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_58y7u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_2e6sd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_58y7u")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wuuoq"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_js2y3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_ogvop")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_1u3b3")
+}, {
+"duration": 3.5,
+"texture": ExtResource("5_a3sm6")
+}, {
+"duration": 0.3,
+"texture": ExtResource("6_n3cmc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_yy1yt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_c4yoe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ogvop")
+}],
+"loop": false,
+"name": &"bark",
+"speed": 10.0
+}]
+
+[sub_resource type="Theme" id="Theme_hhe5q"]
+default_base_scale = 1.0
+default_font = ExtResource("9_m1cwh")
+default_font_size = 24
+
+[node name="Ui" type="Node2D"]
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="Panel" parent="UILayer"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("1_1sny7")
+
+[node name="TextureRect" type="TextureRect" parent="UILayer/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_5s2cy")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="MC" type="MarginContainer" parent="UILayer/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UILayer/Panel/MC"]
+layout_mode = 2
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="Box1" type="Panel" parent="UILayer/Panel/MC/HBoxContainer"]
+texture_repeat = 2
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+
+[node name="TextureRect" type="ColorRect" parent="UILayer/Panel/MC/HBoxContainer/Box1"]
+texture_repeat = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.560784, 0.52549, 0.392157, 0.666667)
+
+[node name="Box2" type="Panel" parent="UILayer/Panel/MC/HBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="TextureRect" type="ColorRect" parent="UILayer/Panel/MC/HBoxContainer/Box2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.560784, 0.52549, 0.392157, 0.666667)
+
+[node name="MarginContainer" type="MarginContainer" parent="UILayer/Panel/MC/HBoxContainer/Box2"]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -69.0
+offset_right = 69.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UILayer/Panel/MC/HBoxContainer/Box2/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="RoundLabel" type="RichTextLabel" parent="UILayer/Panel/MC/HBoxContainer/Box2/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 32
+fit_content = true
+autowrap_mode = 0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="UILayer/Panel/MC/HBoxContainer/Box2/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 24
+text = "Time Left: "
+fit_content = true
+
+[node name="Timer" type="RichTextLabel" parent="UILayer/Panel/MC/HBoxContainer/Box2/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("3_dw5uq")
+theme_override_font_sizes/normal_font_size = 54
+fit_content = true
+autowrap_mode = 0
+
+[node name="Box3" type="Panel" parent="UILayer/Panel/MC/HBoxContainer"]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="TextureRect" type="ColorRect" parent="UILayer/Panel/MC/HBoxContainer/Box3"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.560784, 0.52549, 0.392157, 0.666667)
+
+[node name="MarginContainer" type="MarginContainer" parent="UILayer/Panel/MC/HBoxContainer/Box3"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 10
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="UILayer/Panel/MC/HBoxContainer/Box3/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UILayer/Panel/MC/HBoxContainer/Box3/MarginContainer/VBoxContainer2"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RichTextLabel" type="RichTextLabel" parent="UILayer/Panel/MC/HBoxContainer/Box3/MarginContainer/VBoxContainer2/HBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("3_dw5uq")
+theme_override_font_sizes/normal_font_size = 28
+text = "Sprint"
+fit_content = true
+autowrap_mode = 0
+
+[node name="C" type="AnimatedSprite2D" parent="UILayer/Panel/MC/HBoxContainer/Box3/MarginContainer/VBoxContainer2/HBoxContainer"]
+position = Vector2(153, 20)
+scale = Vector2(0.6, 0.6)
+sprite_frames = SubResource("SpriteFrames_buq0a")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="UILayer/Panel/MC/HBoxContainer/Box3/MarginContainer/VBoxContainer2"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="UILayer/Panel/MC/HBoxContainer/Box3/MarginContainer/VBoxContainer2/HBoxContainer2"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 28
+text = "Bark"
+fit_content = true
+autowrap_mode = 0
+
+[node name="Space" type="AnimatedSprite2D" parent="UILayer/Panel/MC/HBoxContainer/Box3/MarginContainer/VBoxContainer2/HBoxContainer2"]
+position = Vector2(230, 20)
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_06krm")
+
+[node name="Box4" type="Panel" parent="UILayer/Panel/MC/HBoxContainer"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+
+[node name="TextureRect" type="ColorRect" parent="UILayer/Panel/MC/HBoxContainer/Box4"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.5625, 0.524168, 0.393311, 0.666667)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UILayer/Panel/MC/HBoxContainer/Box4"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="UILayer/Panel/MC/HBoxContainer/Box4/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_wuuoq")
+
+[node name="DogSprite" type="AnimatedSprite2D" parent="UILayer/Panel/MC/HBoxContainer/Box4/HBoxContainer/Panel"]
+position = Vector2(100, 85)
+sprite_frames = SubResource("SpriteFrames_js2y3")
+animation = &"bark"
+frame_progress = 0.927931
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UILayer/Panel/MC/HBoxContainer/Box4/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TjalfredText" type="RichTextLabel" parent="UILayer/Panel/MC/HBoxContainer/Box4/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 6
+theme = SubResource("Theme_hhe5q")
+theme_override_font_sizes/normal_font_size = 24
+text = "Tjalfred"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="TjalfredStats" type="RichTextLabel" parent="UILayer/Panel/MC/HBoxContainer/Box4/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme = SubResource("Theme_hhe5q")

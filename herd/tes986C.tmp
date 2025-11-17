@@ -1,0 +1,29 @@
+[gd_scene load_steps=7 format=3 uid="uid://bi2mvioyfin8k"]
+
+[ext_resource type="Script" path="res://player.gd" id="1_ua0uk"]
+[ext_resource type="Texture2D" uid="uid://c5id8d6p2d0kl" path="res://sprites/buffalo.png" id="2_b3rt7"]
+[ext_resource type="PackedScene" uid="uid://ctb3yd544oo42" path="res://sheep.tscn" id="4_05rug"]
+[ext_resource type="Script" path="res://sheep.gd" id="5_ah1gv"]
+
+[sub_resource type="GDScript" id="GDScript_kkmq2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dbqj1"]
+
+[node name="Node2D" type="Node2D"]
+script = SubResource("GDScript_kkmq2")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+position = Vector2(500, 300)
+script = ExtResource("1_ua0uk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
+shape = SubResource("RectangleShape2D_dbqj1")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D"]
+texture = ExtResource("2_b3rt7")
+region_enabled = true
+region_rect = Rect2(0, 0, 34, 16)
+
+[node name="Sheep" parent="." node_paths=PackedStringArray("player") instance=ExtResource("4_05rug")]
+script = ExtResource("5_ah1gv")
+player = NodePath("../CharacterBody2D")

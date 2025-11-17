@@ -1,0 +1,102 @@
+[gd_scene load_steps=15 format=3 uid="uid://i4nv7jsp3jhm"]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_ky37l"]
+[ext_resource type="Texture2D" uid="uid://fy3ixp3ioqly" path="res://sprites/dog_running_0001.png" id="4_13f5b"]
+[ext_resource type="Texture2D" uid="uid://ctt3dan00sffa" path="res://sprites/dog_running_0002.png" id="5_fgk3a"]
+[ext_resource type="Texture2D" uid="uid://xk13jtp35r1b" path="res://sprites/dog_idle_0001.png" id="6_bvyob"]
+[ext_resource type="Texture2D" uid="uid://beoc41w5507p1" path="res://sprites/dog_running_0003.png" id="6_uf21s"]
+[ext_resource type="Texture2D" uid="uid://dmgbopxjrdi0" path="res://sprites/dog_idle_0002.png" id="7_50ds7"]
+[ext_resource type="Texture2D" uid="uid://l7m0860qh53n" path="res://sprites/dog_running_0004.png" id="7_by0u1"]
+[ext_resource type="Texture2D" uid="uid://r1hjdsxrehi" path="res://sprites/left_dust_0001.png" id="8_a0333"]
+[ext_resource type="Texture2D" uid="uid://ddyua1s8fy341" path="res://sprites/left_dust_0002.png" id="9_47ruj"]
+[ext_resource type="Texture2D" uid="uid://dn3m3nifgtb0x" path="res://sprites/left_dust_0003.png" id="10_kdnkg"]
+[ext_resource type="Texture2D" uid="uid://bvby5wwre1voe" path="res://sprites/left_dust_0004.png" id="11_haplt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wwecs"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hus7q"]
+resource_name = "run"
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_bvyob")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_50ds7")
+}],
+"loop": true,
+"name": &"hor_idle",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_13f5b")
+}, {
+"duration": 1.5,
+"texture": ExtResource("5_fgk3a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_uf21s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_by0u1")
+}],
+"loop": true,
+"name": &"hor_run",
+"speed": 8.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tw8f7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_a0333")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_47ruj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_kdnkg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_haplt")
+}],
+"loop": true,
+"name": &"left_dust",
+"speed": 5.0
+}]
+
+[node name="dog" type="CharacterBody2D"]
+position = Vector2(500, 300)
+collision_layer = 2
+script = ExtResource("1_ky37l")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_wwecs")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_hus7q")
+animation = &"hor_idle"
+
+[node name="Dust" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_tw8f7")
+animation = &"left_dust"
+frame_progress = 0.346694
+
+[node name="BarkArea" type="Area2D" parent="."]
+collision_mask = 5
+monitoring = false
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="BarkArea"]
+position = Vector2(-61, 4.99998)
+scale = Vector2(9.87346, 5.69571)
+polygon = PackedVector2Array(-12, 12, -12, -14, 11, 0)
+
+[node name="BarkVisual" type="Polygon2D" parent="BarkArea"]
+visible = false
+color = Color(0.470588, 0.141176, 0.172549, 0.290196)
+polygon = PackedVector2Array(46, 3, -179, 74, -179, -75)
+
+[node name="Camera" type="Camera2D" parent="."]
+
+[node name="Trail" type="Line2D" parent="."]

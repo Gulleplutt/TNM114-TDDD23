@@ -1,0 +1,36 @@
+[gd_scene load_steps=8 format=3 uid="uid://bi2mvioyfin8k"]
+
+[ext_resource type="Script" path="res://spawn.gd" id="1_i0vdx"]
+[ext_resource type="Script" path="res://barn.gd" id="5_jaiqq"]
+[ext_resource type="PackedScene" uid="uid://c47crmvwsy4vh" path="res://dog.tscn" id="6_6rrl2"]
+[ext_resource type="Texture2D" uid="uid://b6drx6vpd2upw" path="res://sprites/barn.jpg" id="6_uav84"]
+[ext_resource type="PackedScene" uid="uid://jybx1e1t1852" path="res://field.tscn" id="7_5y56d"]
+[ext_resource type="PackedScene" uid="uid://wg1l7hisafik" path="res://sheep.tscn" id="7_nkrxw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k7ogv"]
+
+[node name="MainScene" type="Node2D" node_paths=PackedStringArray("dog_node")]
+script = ExtResource("1_i0vdx")
+sheep_scene = ExtResource("7_nkrxw")
+dog_node = NodePath("dog")
+number_of_sheep = 10
+spawn_area = Vector2(200, 200)
+
+[node name="Field" parent="." instance=ExtResource("7_5y56d")]
+
+[node name="Barn" type="Area2D" parent="."]
+position = Vector2(967, 167)
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("5_jaiqq")
+
+[node name="Sprite2D" type="Sprite2D" parent="Barn"]
+texture = ExtResource("6_uav84")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Barn"]
+scale = Vector2(10, 10)
+shape = SubResource("RectangleShape2D_k7ogv")
+
+[node name="dog" parent="." instance=ExtResource("6_6rrl2")]
+
+[connection signal="body_entered" from="Barn" to="Barn" method="_on_body_entered"]

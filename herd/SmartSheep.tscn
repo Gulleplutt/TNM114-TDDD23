@@ -1,0 +1,50 @@
+[gd_scene load_steps=16 format=3 uid="uid://d1pymicjp32yp"]
+
+[ext_resource type="Texture2D" uid="uid://c7xracux8ln2d" path="res://icon.svg" id="1_frvke"]
+[ext_resource type="Script" path="res://ai/tasks/FleeCond2.gd" id="2_2nmvi"]
+[ext_resource type="Script" path="res://ai/tasks/fleeAction.gd" id="3_bomq1"]
+[ext_resource type="Script" path="res://ai/tasks/idle.gd" id="4_qmq75"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hd4fk"]
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_ygluo"]
+
+[sub_resource type="BTCondition" id="BTCondition_7hqpu"]
+script = ExtResource("2_2nmvi")
+
+[sub_resource type="BTAction" id="BTAction_fuitt"]
+script = ExtResource("3_bomq1")
+
+[sub_resource type="BTSequence" id="BTSequence_j3chr"]
+children = [SubResource("BTCondition_7hqpu"), SubResource("BTAction_fuitt")]
+
+[sub_resource type="BTSequence" id="BTSequence_cah0w"]
+
+[sub_resource type="BTAction" id="BTAction_s3iyr"]
+script = ExtResource("4_qmq75")
+
+[sub_resource type="BTSequence" id="BTSequence_pvymp"]
+children = [SubResource("BTAction_s3iyr")]
+
+[sub_resource type="BTSelector" id="BTSelector_xs1sv"]
+children = [SubResource("BTSequence_j3chr"), SubResource("BTSequence_cah0w"), SubResource("BTSequence_pvymp")]
+
+[sub_resource type="BehaviorTree" id="BehaviorTree_cna3q"]
+blackboard_plan = SubResource("BlackboardPlan_ygluo")
+root_task = SubResource("BTSelector_xs1sv")
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_bhb8x"]
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_hd4fk")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(2, -1)
+scale = Vector2(0.296875, 0.1875)
+texture = ExtResource("1_frvke")
+
+[node name="BTPlayer" type="BTPlayer" parent="."]
+behavior_tree = SubResource("BehaviorTree_cna3q")
+blackboard_plan = SubResource("BlackboardPlan_bhb8x")

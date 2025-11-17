@@ -1,0 +1,98 @@
+[gd_scene load_steps=20 format=3 uid="uid://bi2mvioyfin8k"]
+
+[ext_resource type="Script" path="res://scripts/spawn.gd" id="1_omf0o"]
+[ext_resource type="PackedScene" uid="uid://wg1l7hisafik" path="res://Scenes/agents/sheep.tscn" id="2_swqja"]
+[ext_resource type="PackedScene" uid="uid://jybx1e1t1852" path="res://Scenes/field.tscn" id="3_21nqy"]
+[ext_resource type="Texture2D" uid="uid://dmhwrn88rgf5l" path="res://sprites/barn_0001.png" id="3_d8p8v"]
+[ext_resource type="Texture2D" uid="uid://bvf6urb5ayxt" path="res://sprites/barn_0002.png" id="4_c0x7k"]
+[ext_resource type="Script" path="res://scripts/barn.gd" id="4_wrg18"]
+[ext_resource type="Texture2D" uid="uid://bjdhbg07n6bot" path="res://sprites/barn_0003.png" id="5_uc86k"]
+[ext_resource type="PackedScene" uid="uid://c47crmvwsy4vh" path="res://Scenes/agents/dog.tscn" id="6_iwgp1"]
+[ext_resource type="Texture2D" uid="uid://dlsqa6wxny5ha" path="res://sprites/barn_0004.png" id="6_qabtq"]
+[ext_resource type="PackedScene" uid="uid://drkxtq2142nby" path="res://Sheep_Stats_Panel.tscn" id="7_coom6"]
+[ext_resource type="Texture2D" uid="uid://brcjqw3d3xo7k" path="res://sprites/barn_0005.png" id="7_idunb"]
+[ext_resource type="Texture2D" uid="uid://bp3tr8bvvf7od" path="res://sprites/barn_0006.png" id="8_383rc"]
+[ext_resource type="Texture2D" uid="uid://bn440mskd02a4" path="res://sprites/barn_0007.png" id="9_ldn0r"]
+[ext_resource type="Texture2D" uid="uid://swmuilhfub5q" path="res://sprites/barn_0008.png" id="10_a081c"]
+[ext_resource type="Texture2D" uid="uid://coqda68etrgl7" path="res://sprites/barn_0009.png" id="11_3jw2h"]
+[ext_resource type="PackedScene" uid="uid://dqhpyq68ais38" path="res://upgrade_panel.tscn" id="16_goiy5"]
+[ext_resource type="PackedScene" uid="uid://teahf5nk8sfk" path="res://Scenes/UI.tscn" id="17_r62km"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k7ogv"]
+size = Vector2(78, 52.0125)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wxfy5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_d8p8v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_c0x7k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_uc86k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_qabtq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_idunb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_383rc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_ldn0r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_a081c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_3jw2h")
+}],
+"loop": false,
+"name": &"enter",
+"speed": 15.0
+}]
+
+[node name="MainScene" type="Node2D"]
+
+[node name="Field" parent="." instance=ExtResource("3_21nqy")]
+position = Vector2(2, 0)
+
+[node name="Barn" type="Area2D" parent="."]
+position = Vector2(956, 28)
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("4_wrg18")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Barn"]
+position = Vector2(-1, 25.9938)
+shape = SubResource("RectangleShape2D_k7ogv")
+one_way_collision_margin = 0.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Barn"]
+sprite_frames = SubResource("SpriteFrames_wxfy5")
+animation = &"enter"
+frame = 8
+frame_progress = 1.0
+
+[node name="dog" parent="." instance=ExtResource("6_iwgp1")]
+position = Vector2(927, 236)
+
+[node name="Spawn" type="Node2D" parent="." node_paths=PackedStringArray("dog_node")]
+script = ExtResource("1_omf0o")
+sheep_scene = ExtResource("2_swqja")
+dog_node = NodePath("../dog")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="SheepStatsPanel" parent="CanvasLayer" instance=ExtResource("7_coom6")]
+
+[node name="UpgradePanel" parent="CanvasLayer" instance=ExtResource("16_goiy5")]
+
+[node name="Ui" parent="." instance=ExtResource("17_r62km")]
+
+[connection signal="body_entered" from="Barn" to="Field" method="_on_barn_body_entered"]
+[connection signal="body_entered" from="Barn" to="Barn" method="_on_body_entered"]

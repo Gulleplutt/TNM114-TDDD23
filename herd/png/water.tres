@@ -1,0 +1,10 @@
+[gd_resource type="AnimatedTexture" load_steps=3 format=3 uid="uid://bv225610mp4g4"]
+
+[ext_resource type="Texture2D" uid="uid://cgjvoh34gsdaw" path="res://sprites/water_0001.png" id="1_npvy2"]
+[ext_resource type="Texture2D" uid="uid://i35jrrsfncb7" path="res://sprites/water_0002.png" id="2_bo5s5"]
+
+[resource]
+frames = 2
+frame_0/texture = ExtResource("1_npvy2")
+frame_1/texture = ExtResource("2_bo5s5")
+frame_1/duration = 1.0

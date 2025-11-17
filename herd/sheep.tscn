@@ -1,0 +1,50 @@
+[gd_scene load_steps=10 format=3 uid="uid://cb4fxhqvhr32t"]
+
+[ext_resource type="Script" path="res://sheep.gd" id="1_ibjbf"]
+[ext_resource type="Texture2D" uid="uid://dk7ks37vghnn6" path="res://sprites/sheep_0001.png" id="2_0v2bn"]
+[ext_resource type="Texture2D" uid="uid://yvjvu1yd7i04" path="res://sprites/sheep_0002.png" id="3_0yk51"]
+[ext_resource type="Texture2D" uid="uid://d08nsvno0nt51" path="res://sprites/sheep_0003.png" id="4_3v3ft"]
+[ext_resource type="Texture2D" uid="uid://cimg6mljeo3f8" path="res://sprites/sheep_0004.png" id="5_e47q4"]
+[ext_resource type="Texture2D" uid="uid://bm5v6b4gyjnp7" path="res://sprites/sheep_0005.png" id="6_5aobb"]
+[ext_resource type="Texture2D" uid="uid://dngngjwshykg" path="res://sprites/sheep_0006.png" id="7_8000s"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jgkbv"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g81p5"]
+animations = [{
+"frames": [{
+"duration": 1.5,
+"texture": ExtResource("2_0v2bn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_0yk51")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_3v3ft")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_e47q4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_5aobb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_8000s")
+}],
+"loop": true,
+"name": &"jumparound",
+"speed": 5.0
+}]
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+collision_layer = 3
+collision_mask = 7
+script = ExtResource("1_ibjbf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(2, 2)
+shape = SubResource("CircleShape2D_jgkbv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_g81p5")
+animation = &"jumparound"

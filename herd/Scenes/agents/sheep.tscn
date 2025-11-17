@@ -1,0 +1,279 @@
+[gd_scene load_steps=58 format=3 uid="uid://wg1l7hisafik"]
+
+[ext_resource type="Script" path="res://scripts/sheep.gd" id="1_esbct"]
+[ext_resource type="Script" path="res://ai/tasks/idle.gd" id="2_er1r0"]
+[ext_resource type="Script" path="res://ai/tasks/FleeCond2.gd" id="2_iki0v"]
+[ext_resource type="Script" path="res://ai/tasks/fleeAction.gd" id="3_fwm5m"]
+[ext_resource type="Script" path="res://ai/tasks/MoveToBarn.gd" id="4_jgjou"]
+[ext_resource type="Script" path="res://ai/tasks/GoToHay.gd" id="4_l4y6v"]
+[ext_resource type="Texture2D" uid="uid://cg0su0sbnvwrk" path="res://sprites/sheep2_0001.png" id="5_4e4q4"]
+[ext_resource type="Texture2D" uid="uid://bxruleu665q6m" path="res://sprites/sheep2_idle_0001.png" id="5_6m1q3"]
+[ext_resource type="Script" path="res://ai/tasks/Mate.gd" id="6_03c2b"]
+[ext_resource type="Texture2D" uid="uid://cyc755bgtgbod" path="res://sprites/sheep2_0002.png" id="6_c4jpr"]
+[ext_resource type="Texture2D" uid="uid://jftc16ms637j" path="res://sprites/sheep2_idle_0002.png" id="6_gpnvf"]
+[ext_resource type="Texture2D" uid="uid://bu2uxvwqs3suo" path="res://sprites/sheep2_0003.png" id="7_40a01"]
+[ext_resource type="Texture2D" uid="uid://dm8hcqe80evl0" path="res://sprites/sheep2_idle_0003.png" id="7_u3ffr"]
+[ext_resource type="Texture2D" uid="uid://b3t1qgkhbjojf" path="res://sprites/sheep2_0004.png" id="8_aatsn"]
+[ext_resource type="Texture2D" uid="uid://do8b8nuesafpw" path="res://sprites/sheep2_idle_0004.png" id="8_m3hcb"]
+[ext_resource type="Texture2D" uid="uid://ddwv6yig5ah5f" path="res://sprites/sheep2_0005.png" id="9_sqlck"]
+[ext_resource type="Texture2D" uid="uid://bwi4wnngnap6u" path="res://sprites/sheep2_idle_0005.png" id="10_tvbnn"]
+[ext_resource type="Texture2D" uid="uid://djuibgvi5ukpu" path="res://sprites/sheep2_0006.png" id="10_xytgi"]
+[ext_resource type="Texture2D" uid="uid://b8bu68elk55mx" path="res://sprites/sheep2_up_0001.png" id="11_n6l0o"]
+[ext_resource type="Texture2D" uid="uid://tcpnjr2cr7dr" path="res://sprites/sheep2_down_0001.png" id="11_qe1lf"]
+[ext_resource type="Texture2D" uid="uid://wcda5ixgwlda" path="res://sprites/sheep2_up_0002.png" id="12_apcji"]
+[ext_resource type="Texture2D" uid="uid://8fh1ei5lu1hh" path="res://sprites/sheep2_down_0002.png" id="12_eo3y6"]
+[ext_resource type="Texture2D" uid="uid://bqbxhg7gmqmbf" path="res://sprites/sheep2_down_0003.png" id="13_ioglc"]
+[ext_resource type="Texture2D" uid="uid://bd48txwa16f32" path="res://sprites/sheep2_up_0003.png" id="13_utgho"]
+[ext_resource type="Texture2D" uid="uid://d3i0tc7sw0si7" path="res://sprites/sheep2_down_0004.png" id="14_e5rke"]
+[ext_resource type="Texture2D" uid="uid://ddr2n3kp811xm" path="res://sprites/sheep2_up_0004.png" id="14_gnv3d"]
+[ext_resource type="Texture2D" uid="uid://dqgpk0de7q82o" path="res://sprites/sheep2_down_0005.png" id="15_tcuxo"]
+[ext_resource type="Texture2D" uid="uid://cnh5awphaxn1k" path="res://sprites/sheep2_up_0005.png" id="15_x6bv0"]
+[ext_resource type="Texture2D" uid="uid://cxosm85ahop1k" path="res://sprites/sheep2_NE_0001.png" id="16_lp77p"]
+[ext_resource type="Texture2D" uid="uid://bdysp1w3nj1lh" path="res://sprites/sheep2_NE_0002.png" id="17_dpr13"]
+[ext_resource type="Texture2D" uid="uid://c8r7xsfqbup8v" path="res://sprites/sheep2_NE_0003.png" id="18_r1k41"]
+[ext_resource type="Texture2D" uid="uid://l618uis7ajxl" path="res://sprites/sheep2_NE_0004.png" id="19_lpmna"]
+[ext_resource type="Texture2D" uid="uid://b2aruoklnrlwx" path="res://sprites/sheep2_NE_0005.png" id="20_rwxlt"]
+[ext_resource type="Texture2D" uid="uid://q8uwccg16tms" path="res://sprites/sheep2_se_0001.png" id="21_ymtly"]
+[ext_resource type="Texture2D" uid="uid://j6f0tgixdgyp" path="res://sprites/sheep2_se_0002.png" id="22_l8tnx"]
+[ext_resource type="Texture2D" uid="uid://dhuh0701axbpp" path="res://sprites/sheep2_se_0003.png" id="23_flrp8"]
+[ext_resource type="Texture2D" uid="uid://tftvvybs214e" path="res://sprites/sheep2_se_0004.png" id="24_epa1h"]
+[ext_resource type="Texture2D" uid="uid://d4b1sqm4yawnf" path="res://sprites/sheep2_se_0005.png" id="25_tm2xx"]
+[ext_resource type="Texture2D" uid="uid://dwon3vl6ig5pa" path="res://sprites/wet.png" id="39_c48dp"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_85v5e"]
+radius = 12.0
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_op4y4"]
+
+[sub_resource type="BTCondition" id="BTCondition_dtf38"]
+script = ExtResource("2_iki0v")
+
+[sub_resource type="BTAction" id="BTAction_4kvx4"]
+script = ExtResource("3_fwm5m")
+
+[sub_resource type="BTSequence" id="BTSequence_mqcr6"]
+custom_name = "Flee"
+children = [SubResource("BTCondition_dtf38"), SubResource("BTAction_4kvx4")]
+
+[sub_resource type="BTAction" id="BTAction_esh7i"]
+script = ExtResource("4_jgjou")
+commit_distance = 100.0
+approach_speed = 120.0
+
+[sub_resource type="BTSequence" id="BTSequence_rses3"]
+custom_name = "Barn"
+children = [SubResource("BTAction_esh7i")]
+
+[sub_resource type="BTAction" id="BTAction_snyhx"]
+script = ExtResource("4_l4y6v")
+base_hay_radius = 200.0
+max_hay_radius = 350.0
+eat_distance = 40.0
+base_speed_factor = 0.9
+hungry_speed_boost = 1.5
+
+[sub_resource type="BTSequence" id="BTSequence_n25ie"]
+custom_name = "Hay"
+children = [SubResource("BTAction_snyhx")]
+
+[sub_resource type="BTAction" id="BTAction_d0ui0"]
+script = ExtResource("6_03c2b")
+reproduction_distance = 100.0
+reproduction_time = 3.0
+reproduction_cooldown = 10.0
+
+[sub_resource type="BTSequence" id="BTSequence_3og15"]
+custom_name = "Mate"
+children = [SubResource("BTAction_d0ui0")]
+
+[sub_resource type="BTAction" id="BTAction_k3c34"]
+script = ExtResource("2_er1r0")
+influence_radius = 50.0
+group_increase_rate = 0.02
+group_decrease_rate = 0.02
+
+[sub_resource type="BTSequence" id="BTSequence_cf7ce"]
+custom_name = "Wander"
+children = [SubResource("BTAction_k3c34")]
+
+[sub_resource type="BTSelector" id="BTSelector_wdcq3"]
+children = [SubResource("BTSequence_mqcr6"), SubResource("BTSequence_rses3"), SubResource("BTSequence_n25ie"), SubResource("BTSequence_3og15"), SubResource("BTSequence_cf7ce")]
+
+[sub_resource type="BehaviorTree" id="BehaviorTree_geyjk"]
+blackboard_plan = SubResource("BlackboardPlan_op4y4")
+root_task = SubResource("BTSelector_wdcq3")
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_cbvio"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ovf5u"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_6m1q3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_gpnvf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_u3ffr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_m3hcb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_tvbnn")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_qe1lf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_eo3y6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_ioglc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_e5rke")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_tcuxo")
+}],
+"loop": true,
+"name": &"idle_down",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_lp77p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_dpr13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_r1k41")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_lpmna")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_rwxlt")
+}],
+"loop": true,
+"name": &"idle_ne",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("21_ymtly")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_l8tnx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_flrp8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_epa1h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_tm2xx")
+}],
+"loop": true,
+"name": &"idle_se",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_n6l0o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_apcji")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_utgho")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_gnv3d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_x6bv0")
+}],
+"loop": true,
+"name": &"idle_up",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_4e4q4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_c4jpr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_40a01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_aatsn")
+}, {
+"duration": 2.0,
+"texture": ExtResource("9_sqlck")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_xytgi")
+}],
+"loop": true,
+"name": &"jumparound",
+"speed": 25.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xt3a5"]
+
+[node name="CharacterBody2D" type="CharacterBody2D" groups=["Sheep"]]
+collision_layer = 3
+collision_mask = 7
+script = ExtResource("1_esbct")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, 0)
+shape = SubResource("CircleShape2D_85v5e")
+
+[node name="BTPlayer" type="BTPlayer" parent="."]
+behavior_tree = SubResource("BehaviorTree_geyjk")
+blackboard_plan = SubResource("BlackboardPlan_cbvio")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_ovf5u")
+animation = &"idle"
+frame_progress = 0.479825
+
+[node name="Wet" type="Sprite2D" parent="."]
+position = Vector2(1, -2)
+scale = Vector2(1, 1.0625)
+texture = ExtResource("39_c48dp")
+
+[node name="DotsButton" type="Button" parent="."]
+visible = false
+custom_minimum_size = Vector2(20, 10)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -7.5
+offset_top = -40.0
+offset_right = 22.5
+offset_bottom = -9.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.7, 0.7)
+text = "..."
+
+[node name="DetectionArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+shape = SubResource("CircleShape2D_xt3a5")

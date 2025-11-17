@@ -1,0 +1,53 @@
+[gd_scene load_steps=4 format=3 uid="uid://bc8kncs15pus"]
+
+[ext_resource type="Script" path="res://main_menu.gd" id="1_uo7e7"]
+[ext_resource type="Texture2D" uid="uid://dfy5omova31u3" path="res://png/grasstile.png" id="2_t1byk"]
+[ext_resource type="AudioStream" uid="uid://u8tmj2v62gpr" path="res://sound/tjalfred_theme.mp3" id="3_mqlti"]
+
+[node name="MainMenu" type="Control"]
+texture_repeat = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_uo7e7")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+texture_repeat = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_t1byk")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+z_index = 1
+layout_mode = 0
+offset_left = 400.0
+offset_top = 400.0
+offset_right = 1534.0
+offset_bottom = 555.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 72
+text = "Tjalfred (the sheep dog)"
+
+[node name="PlayGame" type="Button" parent="CenterContainer/VBoxContainer"]
+z_index = 2
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Play game"
+
+[node name="Music" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_mqlti")
+parameters/looping = true

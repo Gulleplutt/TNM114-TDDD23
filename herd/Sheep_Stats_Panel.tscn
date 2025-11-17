@@ -1,0 +1,76 @@
+[gd_scene load_steps=10 format=3 uid="uid://drkxtq2142nby"]
+
+[ext_resource type="Script" path="res://Sheep_Stats_Panel.gd" id="1_kwnf0"]
+[ext_resource type="Texture2D" uid="uid://dk7ks37vghnn6" path="res://sprites/sheep_0001.png" id="2_q0gqw"]
+[ext_resource type="Texture2D" uid="uid://yvjvu1yd7i04" path="res://sprites/sheep_0002.png" id="3_vekbx"]
+[ext_resource type="Texture2D" uid="uid://d08nsvno0nt51" path="res://sprites/sheep_0003.png" id="4_c662i"]
+[ext_resource type="Texture2D" uid="uid://cimg6mljeo3f8" path="res://sprites/sheep_0004.png" id="5_ov7jm"]
+[ext_resource type="Texture2D" uid="uid://bm5v6b4gyjnp7" path="res://sprites/sheep_0005.png" id="6_w2uld"]
+[ext_resource type="Texture2D" uid="uid://dngngjwshykg" path="res://sprites/sheep_0006.png" id="7_vhu31"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gw7x2"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6ei6r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_q0gqw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_vekbx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_c662i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ov7jm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_w2uld")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_vhu31")
+}],
+"loop": true,
+"name": &"default",
+"speed": 15.0
+}]
+
+[node name="SheepStatsPanel" type="Panel"]
+theme_override_styles/panel = SubResource("StyleBoxFlat_gw7x2")
+script = ExtResource("1_kwnf0")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NameLabel" type="Label" parent="HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+
+[node name="StatsLabel" type="Label" parent="HBoxContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="MessageLabel" type="Label" parent="HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Panel" type="Panel" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 4
+
+[node name="Sprite" type="AnimatedSprite2D" parent="HBoxContainer/Panel"]
+sprite_frames = SubResource("SpriteFrames_6ei6r")
+frame_progress = 0.591775
